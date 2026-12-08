@@ -1,5 +1,12 @@
 ## Demo: a remote Pact Broker
 
+The CI workflows in example-consumer and example-provider expect a Pact Broker reachable from GitHub Actions. Set these repository secrets in both repositories:
+
+- `PACT_BROKER_BASE_URL`
+- `PACT_BROKER_USERNAME` and `PACT_BROKER_PASSWORD` (read/write credentials)
+
+Without a reachable broker, the publish, verification and `can-i-deploy` steps fail with an error such as `401 Unauthorized`.
+
 ## CLI (examples)
 
 ```shell
@@ -86,8 +93,6 @@ docker compose --profile cli --file ../pact-broker/docker-compose.yaml run --rm 
 ## Consumer: can-i-deploy
 
 > it is expected to fail because the provider has not verified the pact(s), yet
-
-### Linux
 
 ```shell
 export PACT_PROVIDER=pactflow-example-provider
